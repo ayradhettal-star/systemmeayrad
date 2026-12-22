@@ -18,10 +18,12 @@ jobs:
           TRAVAIL: /mnt/brume
       - name: Empreinte
         run: sha256sum brumeos.iso | tee brumeos.iso.sha256
-      - name: Publier l'image dans une release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "image-${{ github.run_number }}" brumeos.iso brumeos.iso.sha256 \
-            --title "Brume OS, construction ${{ github.run_number }}" \
-            --notes "Image démarrable. Empreinte SHA-256 dans brumeos.iso.sha256."
+      - name: Publier l'image (artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: brumeos-iso
+          path: |
+            brumeos.iso
+            brumeos.iso.sha256
+          compression-level: 0
+          retention-days: 14

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Écrit le pourcentage de connexion à Tor dans /run/brume/tor.
+fichier=/run/brume/tor
+echo 0 > "$fichier"
+journalctl -b -o cat --no-tail -f -u tor@default.service |
+while IFS= read -r ligne; do
+    case $ligne in
+        *"Bootstrapped "*)
+            p=${ligne#*Bootstrapped }
+            echo "${p%%\%*}" > "$fichier" ;;
+    esac
+done

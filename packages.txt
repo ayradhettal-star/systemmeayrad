@@ -1,0 +1,21 @@
+# Démarrage "live" (le noyau est ajouté par build.sh)
+initramfs-tools live-boot live-boot-initramfs-tools
+intel-microcode amd64-microcode
+# Micrologiciels : Wi-Fi et cartes graphiques courantes
+linux-firmware-intel-wireless linux-firmware-realtek linux-firmware-qualcomm-wireless
+linux-firmware-mediatek linux-firmware-broadcom-wireless
+linux-firmware-intel-graphics linux-firmware-amd-graphics
+# Système
+systemd systemd-sysv dbus dbus-user-session libpam-systemd polkitd udev kmod
+locales tzdata ca-certificates zstd
+language-pack-fr-base language-pack-gnome-fr-base
+# Réseau, pare-feu, Tor
+network-manager wpasupplicant wireless-regdb iproute2 nftables tor
+# Affichage et bureau
+xserver-xorg-core xserver-xorg-input-libinput xserver-xorg-video-fbdev xserver-xorg-video-vesa
+xserver-xorg-legacy xinit xauth x11-xserver-utils x11-xkb-utils xkb-data openbox lxterminal feh
+libgl1-mesa-dri libegl-mesa0
+fonts-dejavu-core fonts-liberation fonts-noto-color-emoji adwaita-icon-theme librsvg2-common
+# Navigateur
+python3 python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-webkit2-4.1
+bubblewrap xdg-dbus-proxy

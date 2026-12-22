@@ -1,0 +1,18 @@
+#!/bin/sh
+# Options choisies au démarrage (menu GRUB) : brume.kbd=ca brume.tz=America/Toronto
+BRUME_KBD=ca
+BRUME_TZ=America/Toronto
+for option in $(cat /proc/cmdline); do
+    case $option in
+        brume.kbd=*) BRUME_KBD=${option#brume.kbd=} ;;
+        brume.tz=*)  BRUME_TZ=${option#brume.tz=} ;;
+    esac
+done
+export BRUME_KBD BRUME_TZ
+export NO_AT_BRIDGE=1   # pas de service d'accessibilité ici
+
+setxkbmap "$BRUME_KBD"
+xset s off -dpms
+feh --no-fehbg --bg-fill /usr/share/brume/fond.png
+/usr/lib/brume/panneau.py &
+brume-navigateur &

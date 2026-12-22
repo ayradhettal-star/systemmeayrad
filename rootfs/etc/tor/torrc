@@ -1,0 +1,4 @@
+# Brume OS : Tor en simple client.
+ClientOnly 1
+# Des identifiants SOCKS différents donnent des circuits différents.
+SocksPort 127.0.0.1:9050 IsolateSOCKSAuth

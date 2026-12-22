@@ -1,0 +1,27 @@
+name: Construire Brume OS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire l'image
+        run: sudo bash build.sh
+        env:
+          TRAVAIL: /mnt/brume
+      - name: Empreinte
+        run: sha256sum brumeos.iso | tee brumeos.iso.sha256
+      - name: Publier l'image dans une release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "image-${{ github.run_number }}" brumeos.iso brumeos.iso.sha256 \
+            --title "Brume OS, construction ${{ github.run_number }}" \
+            --notes "Image démarrable. Empreinte SHA-256 dans brumeos.iso.sha256."

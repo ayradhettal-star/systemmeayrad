@@ -1,0 +1,13 @@
+// L'utilisateur du bureau peut se connecter à un réseau Wi-Fi, rien de plus.
+polkit.addRule(function(action, subject) {
+    var permis = [
+        "org.freedesktop.NetworkManager.network-control",
+        "org.freedesktop.NetworkManager.wifi.scan",
+        "org.freedesktop.NetworkManager.enable-disable-wifi",
+        "org.freedesktop.NetworkManager.settings.modify.system"
+    ];
+    if (permis.indexOf(action.id) >= 0 && subject.user === "brume" &&
+        subject.local && subject.active) {
+        return polkit.Result.YES;
+    }
+});

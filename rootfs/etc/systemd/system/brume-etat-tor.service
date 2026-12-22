@@ -1,0 +1,15 @@
+[Unit]
+Description=Brume : progression de la connexion Tor
+
+[Service]
+ExecStart=/usr/lib/brume/etat-tor
+RuntimeDirectory=brume
+RuntimeDirectoryMode=0755
+ProtectSystem=strict
+ProtectHome=yes
+PrivateNetwork=yes
+NoNewPrivileges=yes
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

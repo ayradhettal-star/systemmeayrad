@@ -1,0 +1,3 @@
+#!/bin/sh
+export MESA_SHADER_CACHE_DISABLE=true
+exec /usr/bin/python3 /usr/lib/brume/navigateur.py

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0f1a"/>
+      <stop offset="0.6" stop-color="#1b2740"/>
+      <stop offset="1" stop-color="#3b4d6b"/>
+    </linearGradient>
+    <radialGradient id="voile">
+      <stop offset="0" stop-color="#aebfd6" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#aebfd6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#ciel)"/>
+  <path d="M0 760 L260 610 L470 720 L760 520 L1050 730 L1320 590 L1610 740 L1920 620 V1080 H0 Z" fill="#141c2e"/>
+  <ellipse cx="520" cy="790" rx="900" ry="120" fill="url(#voile)"/>
+  <ellipse cx="1450" cy="760" rx="800" ry="100" fill="url(#voile)"/>
+  <path d="M0 900 L380 790 L700 880 L1100 760 L1500 900 L1920 820 V1080 H0 Z" fill="#0d1321"/>
+  <ellipse cx="960" cy="950" rx="1200" ry="130" fill="url(#voile)"/>
+</svg>
